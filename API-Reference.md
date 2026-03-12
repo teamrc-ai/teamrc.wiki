@@ -138,9 +138,11 @@ Claim team ownership with the secret from `teamrc init`.
 
 ### DELETE /api/token/:token/erase
 
-Erase all team associations for a token. Irreversible.
+Disconnect a token from the relay. Removes team associations.
 
-**Response:** `200`: `{"status": "erased", "teams_removed": 3}`
+**Query params:** `team_id` (optional) -- scope disconnection to a single team.
+
+**Response:** `200`: `{"status": "disconnected", "teams_removed": 3}`
 
 ---
 

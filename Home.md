@@ -21,7 +21,7 @@ teamrc sync
 ## Wiki Pages
 
 - [[Get Started]] - Create a synced team in 2 minutes
-- [[CLI Reference]] - All 24 commands with flags and examples
+- [[CLI Reference]] - All 23 commands with flags and examples
 - [[Configuration]] - `.teamrc.yaml` format, config files, platform detection
 - [[Template Catalog]] - 12 team templates, 68 agents, 49 skills
 - [[API Reference]] - REST API endpoints for the relay

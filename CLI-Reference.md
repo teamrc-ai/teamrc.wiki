@@ -292,19 +292,7 @@ teamrc delete --scope project
 | `-y, --yes` | Skip confirmation |
 | `--scope <s>` | `project`, `global`, or `all` |
 
-Scope `all` requires typing the team name to confirm. Does not delete relay data (use `teamrc erase` for that).
-
----
-
-### teamrc erase
-
-Permanently delete this machine's token and all team data from the relay. Irreversible.
-
-```bash
-teamrc erase
-```
-
-Requires typing the team name to confirm. Does not touch local files.
+Scope `all` requires typing the team name to confirm. Automatically disconnects from the relay (scoped to match the deletion scope).
 
 ---
 
