@@ -63,6 +63,6 @@ That machine becomes part of the same sync loop and will receive future updates.
 
 - [[Configuration]] to understand `.teamrc.yaml` in depth
 - [[Template Catalog]] to browse agents and skills
-- [[CLI Reference]] for all 23 commands
+- [[CLI Reference]] for all 24 commands
 - [[Web UI]] for the browser interface
 - [[Architecture]] for how sync and auth work under the hood

@@ -53,13 +53,13 @@ Knowledge files (`.claude/teamrc-knowledge.md`) use append-only merge. New lines
 
 Each adapter reads a `TeamDefinition` and writes native files:
 
-| Platform | Agent Files | Skill Files |
-|----------|-------------|-------------|
-| Claude Code | `.claude/agents/trc-<name>.md` | `.claude/agents/trc-<name>.md` (inline) + `SKILL.md` files |
-| Cursor | `.cursor/rules/trc-<name>.mdc` | Frontmatter rules in `.mdc` files |
-| Codex | `.codex/agents/AGENTS.md` (marker sections) | Inline in AGENTS.md |
-| Gemini | `.gemini/agents/trc-<name>.md` (YAML frontmatter) | Inline in agent files |
-| OpenClaw | `.agents/agents/trc-<name>.md` | Inline in agent files |
+| Platform | Agent Files | Always-apply/Glob Skills | On-demand Skills |
+|----------|-------------|--------------------------|------------------|
+| Claude Code | `.claude/agents/trc-{name}.md` | `.claude/rules/trc-{id}.md` | `.claude/skills/trc-{id}/SKILL.md` |
+| Cursor | `.cursor/agents/trc-{name}.md` | `.cursor/rules/trc-{id}.mdc` | `.cursor/skills/trc-{id}/SKILL.md` |
+| Codex | `.codex/agents/trc-{name}.toml` | `AGENTS.md` (inline sections) | `.agents/skills/trc-{id}/SKILL.md` |
+| Gemini | `.gemini/agents/trc-{name}.md` | Inline in agent files | Inline in agent files |
+| OpenClaw | `.agents/agents/trc-{name}.md` | Inline in agent files | Inline in agent files |
 
 All generated files use the `trc-` prefix to avoid collisions with user-created files. `teamrc delete` only removes `trc-` prefixed files.
 
