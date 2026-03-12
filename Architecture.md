@@ -1,0 +1,94 @@
+# Architecture
+
+## System Overview
+
+```
+┌─────────────┐     HTTPS + Ed25519     ┌─────────────────┐     Postgres
+│  CLI (Node)  │ ◄──────────────────────► │  Relay (Phoenix) │ ◄──────────►  DB
+└─────────────┘                          └─────────────────┘
+       │                                        │
+       ▼                                        ▼
+  .teamrc.yaml                            teamrc.ai
+  Platform files                          Web UI (LiveView)
+```
+
+**CLI** (`cli/`): TypeScript, Commander.js, @clack/prompts. Generates native platform files from `.teamrc.yaml`.
+
+**Relay** (`teamrc/`): Elixir/Phoenix. Stores teams in Postgres, serves the web UI via LiveView, handles sync and auth.
+
+## Auth
+
+Zero signup required. Every machine gets an Ed25519 keypair on first run.
+
+- **Token format:** `trc_ak_<base64url(pubkey)>`
+- **Key storage:** `~/.teamrc/key` (JSON, `0600` permissions)
+- **Request signing:** Each API request includes an Ed25519 signature. The relay verifies it against the public key encoded in the token.
+- **Account linking (optional):** `teamrc login` triggers a device auth flow (like `gh auth login`). Links the machine token to a web account for recovery, dashboard access, and ownership.
+
+### Token Prefixes
+
+| Prefix | Purpose |
+|--------|---------|
+| `trc_ak_` | Machine identity token (public key) |
+| `trc_inv_` | Invite code |
+| `trc_cl_` | Clone token (public teams) |
+| `trc_ocs_` | Ownership claim secret |
+
+## Sync Protocol
+
+Hash-based conflict detection using SHA-256:
+
+1. Client computes local hash from `.teamrc.yaml` content
+2. `GET /api/teams/:token/head` returns the server's stored hash
+3. Compare:
+   - Hashes match: in sync, nothing to do
+   - Only local changed: push (send `base_hash` for optimistic concurrency)
+   - Only remote changed: pull and rewrite platform files
+   - Both changed: pull first, then push (knowledge is merged append-only)
+4. Server rejects push with `409 Conflict` if `base_hash` doesn't match
+
+Knowledge files (`.claude/teamrc-knowledge.md`) use append-only merge. New lines are added, existing lines are preserved, order is determined by the relay.
+
+## Platform Adapters
+
+Each adapter reads a `TeamDefinition` and writes native files:
+
+| Platform | Agent Files | Skill Files |
+|----------|-------------|-------------|
+| Claude Code | `.claude/agents/trc-<name>.md` | `.claude/agents/trc-<name>.md` (inline) + `SKILL.md` files |
+| Cursor | `.cursor/rules/trc-<name>.mdc` | Frontmatter rules in `.mdc` files |
+| Codex | `.codex/agents/AGENTS.md` (marker sections) | Inline in AGENTS.md |
+| Gemini | `.gemini/agents/trc-<name>.md` (YAML frontmatter) | Inline in agent files |
+| OpenClaw | `.agents/agents/trc-<name>.md` | Inline in agent files |
+
+All generated files use the `trc-` prefix to avoid collisions with user-created files. `teamrc delete` only removes `trc-` prefixed files.
+
+### Scope
+
+- **Project scope:** Files written to the current directory. Used by cursor, codex.
+- **Global scope:** Files written to `~/.<platform>/`. Used by openclaw. Optional for claude-code, codex, gemini.
+
+## Data Model
+
+Teams contain members and skills. Members reference skills by ID.
+
+- Skills with `alwaysApply: true` are written as native always-on rules
+- Skills with `globs` are written as file-pattern-triggered rules
+- Skills with `userInvocable: true` are written as on-demand slash commands (where supported)
+- Skills with no flags are passive (applied when the agent is active and the skill is assigned)
+
+## Multi-Team Support
+
+A single machine token can participate in multiple teams. Each team has its own `team_id`. The `--global` flag controls whether a team is installed project-wide or globally.
+
+Config resolution:
+- Project teams: `.teamrc.yaml` in the current directory
+- Global teams: `~/.teamrc/team.yaml`
+
+## Ownership & Access
+
+- Teams created via CLI show an ownership secret (`trc_ocs_`). Claim it with `teamrc claim`.
+- Teams created via web UI set the signed-in user as owner automatically.
+- Only the owner can toggle public visibility (`teamrc share`).
+- Invite codes grant edit access. Clone tokens grant read-only access.
+- The relay uses BOLA protection: tokens can only access teams they belong to.
