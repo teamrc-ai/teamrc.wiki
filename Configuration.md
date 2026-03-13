@@ -109,7 +109,7 @@ Checked in order:
 |----------|-------|-----------------|
 | `claude-code` | project + global | `~/.claude` exists |
 | `cursor` | project only | `./.cursor` exists |
-| `codex` | project + global | `~/.codex` or `./.codex` exists |
+| `codex` | project only | `~/.codex` or `./.codex` exists |
 | `gemini` | project + global | `./.gemini` or `~/.gemini` exists |
 | `openclaw` | global only | `~/.openclaw` exists |
 
