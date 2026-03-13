@@ -1,6 +1,6 @@
 # CLI Reference
 
-**Package:** `@teamrc/cli` v0.1.3
+**Package:** `@teamrc/cli` v0.1.13
 **Install:** `npm install -g @teamrc/cli`
 **Binary:** `teamrc`
 
@@ -35,6 +35,8 @@ teamrc init --team fullstack --platform claude-code,cursor
 | `--no-knowledge` | false | Skip creating knowledge file |
 
 Generates a keypair if none exists. Creates an invite automatically. Adds `.teamrc/` to `.gitignore`.
+
+If a `.teamrc.yaml` already exists without a team ID (e.g. from `teamrc clone`), `init` adopts it and creates your own team on the relay — no template selection needed. This is the **fork** workflow: `clone` → customize → `init`. When using `--global`, `init` also checks the current directory for a project-level `.teamrc.yaml` to offer as the global team definition.
 
 ---
 
@@ -214,7 +216,9 @@ teamrc clone trc_cl_xyz789
 | `--global` | Shorthand for `--scope global` |
 | `--name <n>` | Override team name |
 
-Invite codes produce a one-time snapshot. Clone tokens (`trc_cl_`) produce a refreshable read-only copy.
+Invite codes produce a one-time snapshot. Clone tokens (`trc_cl_`) produce a refreshable read-only copy (supports `teamrc pull` but not `push` or `sync`).
+
+**Fork a cloned team:** Run `teamrc init` in the same directory to adopt the cloned definition, create a new independent team on the relay, and get full ownership. The original team is not affected.
 
 ---
 

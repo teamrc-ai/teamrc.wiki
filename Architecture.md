@@ -77,6 +77,18 @@ Teams contain members and skills. Members reference skills by ID.
 - Skills with `userInvocable: true` are written as on-demand slash commands (where supported)
 - Skills with no flags are passive (applied when the agent is active and the skill is assigned)
 
+## Clone → Fork Flow
+
+Cloning copies a team locally without joining the relay. Forking turns a clone into your own team:
+
+1. `teamrc clone trc_cl_...` — fetches the team definition, writes `.teamrc.yaml` with `cloneToken` but no `teamId`
+2. Cloned teams support read-only `pull` (fetches updates from original) but block `sync`, `push`, and other write operations
+3. `teamrc init` in the same directory detects the existing `.teamrc.yaml` without `teamId`, adopts it
+4. Strips `cloneToken`, sanitizes content (frontmatter injection, field length caps, source-body skill filtering)
+5. Creates a new independent team on the relay (`POST /api/teams`) with a fresh `teamId`
+6. Proceeds with normal init flow: knowledge file, ownership claim, invite generation
+7. All future `pull`/`push`/`sync` operate on the new team — no connection to the original
+
 ## Multi-Team Support
 
 A single machine token can participate in multiple teams. Each team has its own `team_id`. The `--global` flag controls whether a team is installed project-wide or globally.

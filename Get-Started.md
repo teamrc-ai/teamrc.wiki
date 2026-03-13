@@ -52,6 +52,18 @@ npx @teamrc/cli join trc_inv_...
 
 That machine becomes part of the same sync loop and will receive future updates.
 
+## 5. Fork someone else's team
+
+If someone shared their team config publicly, you can clone it and make it your own:
+
+```bash
+npx @teamrc/cli clone trc_cl_...   # copy their config locally
+# edit .teamrc.yaml if you want to customize
+npx @teamrc/cli init                # creates your own team on the relay
+```
+
+`init` detects the cloned `.teamrc.yaml`, adopts it, and creates a new independent team. You get full ownership — the original team is not affected.
+
 ## What just happened
 
 - `.teamrc.yaml` is your team definition. Commit it.
