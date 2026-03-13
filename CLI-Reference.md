@@ -169,9 +169,9 @@ teamrc export
 
 ---
 
-### teamrc daemon
+### teamrc daemon *(coming soon)*
 
-Start background sync daemon. Watches file changes and polls relay.
+Background sync daemon. Will watch file changes and poll relay automatically.
 
 ```bash
 teamrc daemon --poll-interval 60000
@@ -181,7 +181,7 @@ teamrc daemon --poll-interval 60000
 |------|---------|-------------|
 | `--poll-interval <ms>` | `120000` | Poll interval (minimum 5000ms) |
 
-Runs until SIGINT/SIGTERM.
+*This command is not yet available. Use `teamrc sync` to sync manually.*
 
 ---
 
