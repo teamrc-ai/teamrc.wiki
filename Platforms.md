@@ -34,7 +34,7 @@ role: System architect
 - Per-agent skills are listed in each agent's frontmatter and body
 - Stale agent/rule/skill files are cleaned up automatically on apply
 
-**Team knowledge:** `teamrc-knowledge.md` (project root) or `~/.claude/teamrc-knowledge.md` (global)
+**Team knowledge:** `.teamrc/knowledge-<team-slug>.md` (project) or `~/.teamrc/knowledge-<team-slug>.md` (global)
 
 ---
 
@@ -60,7 +60,7 @@ role: System architect
 - An `AGENTS.md` routing file is written to `.cursor/` listing all team members and delegation instructions
 - Per-agent skills are resolved and included in agent files
 
-**Team knowledge:** `teamrc-knowledge.md` (project root)
+**Team knowledge:** `.teamrc/knowledge-<team-slug>.md`
 
 ---
 
@@ -94,7 +94,7 @@ content = "You are architect, a System architect on the my-team team..."
 - `AGENTS.md` in the project root provides team context and routing instructions
 - Per-agent skills are resolved and included in the TOML developer instructions
 
-**Team knowledge:** `teamrc-knowledge.md` (project root)
+**Team knowledge:** `.teamrc/knowledge-<team-slug>.md`
 
 ---
 
@@ -120,7 +120,7 @@ content = "You are architect, a System architect on the my-team team..."
 - A teamrc section is added to `GEMINI.md` listing team members
 - Per-agent skills are listed in each agent file
 
-**Team knowledge:** `teamrc-knowledge.md` (project root) or `~/.gemini/teamrc-knowledge.md` (global)
+**Team knowledge:** `.teamrc/knowledge-<team-slug>.md` (project) or `~/.teamrc/knowledge-<team-slug>.md` (global)
 
 ---
 
@@ -197,7 +197,7 @@ OpenClaw requires explicit spawn permissions. teamrc configures this automatical
 
 Without these permissions, agents can only see themselves in `agents_list` and cannot delegate to teammates. teamrc sets this up automatically on `apply`/`sync`.
 
-**Team knowledge:** `~/.openclaw/teamrc-knowledge.md`
+**Team knowledge:** `~/.openclaw/knowledge-<team-slug>.md`
 
 ---
 

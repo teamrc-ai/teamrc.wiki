@@ -47,7 +47,7 @@ Hash-based conflict detection using SHA-256:
    - Both changed: pull first, then push (knowledge is merged append-only)
 4. Server rejects push with `409 Conflict` if `base_hash` doesn't match
 
-Knowledge files (`.claude/teamrc-knowledge.md`) use append-only merge. New lines are added, existing lines are preserved, order is determined by the relay.
+Knowledge files (`.teamrc/knowledge-<team-slug>.md`) use append-only merge. New lines are added, existing lines are preserved, order is determined by the relay.
 
 ## Platform Adapters
 
