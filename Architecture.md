@@ -53,20 +53,20 @@ Knowledge files (`.teamrc/knowledge-<team-slug>.md`) use append-only merge. New 
 
 Each adapter reads a `TeamDefinition` and writes native files:
 
-| Platform | Agent Files | Always-apply/Glob Skills | On-demand Skills |
-|----------|-------------|--------------------------|------------------|
-| Claude Code | `.claude/agents/trc-{name}.md` | `.claude/rules/trc-{id}.md` | `.claude/skills/trc-{id}/SKILL.md` |
-| Cursor | `.cursor/agents/trc-{name}.md` | `.cursor/rules/trc-{id}.mdc` | `.cursor/skills/trc-{id}/SKILL.md` |
-| Codex | `.codex/agents/trc-{name}.toml` | `AGENTS.md` (inline sections) | `.agents/skills/trc-{id}/SKILL.md` |
-| Gemini | `.gemini/agents/trc-{name}.md` | Inline in agent files | Inline in agent files |
-| OpenClaw | `.agents/agents/trc-{name}.md` | Inline in agent files | Inline in agent files |
+| Platform | Agent Files | Always-apply/Glob Skills | On-demand Skills | Routing |
+|----------|-------------|--------------------------|------------------|---------|
+| Claude Code | `.claude/agents/trc-{name}.md` | `.claude/rules/trc-{id}.md` | `.claude/skills/trc-{id}/SKILL.md` | `CLAUDE.md` |
+| Cursor | `.cursor/agents/trc-{name}.md` | `.cursor/rules/trc-{id}.mdc` | `.cursor/skills/trc-{id}/SKILL.md` | `.cursor/AGENTS.md` |
+| Codex | `.codex/agents/trc-{name}.toml` | Inlined in `AGENTS.md` | `.agents/skills/trc-{id}/SKILL.md` | `AGENTS.md`, `.codex/config.toml` |
+| Gemini | `.gemini/agents/trc-{name}.md` | Inlined in `GEMINI.md` | `.agents/skills/trc-{id}/SKILL.md`, `.agent/skills/trc-{id}/SKILL.md` | `GEMINI.md` |
+| OpenClaw | `~/.openclaw/agents/trc-{name}.md` | n/a | `~/.openclaw/skills/trc-{id}/SKILL.md` | `~/.openclaw/openclaw.json` |
 
 All generated files use the `trc-` prefix to avoid collisions with user-created files. `teamrc delete` only removes `trc-` prefixed files.
 
 ### Scope
 
 - **Project scope:** Files written to the current directory. Used by cursor, codex.
-- **Global scope:** Files written to `~/.<platform>/`. Used by openclaw. Optional for claude-code, codex, gemini.
+- **Global scope:** Files written to `~/.<platform>/`. Used by openclaw. Optional for claude-code, gemini.
 
 ## Data Model
 
