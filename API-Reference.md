@@ -198,3 +198,43 @@ Require web session auth. Used by the dashboard.
 | DELETE | `/api/account/machines/:token` | Revoke a machine token |
 | DELETE | `/api/account` | Delete account and all data |
 | POST | `/api/account/reassociate` | Move team associations to new token |
+
+---
+
+## WebSocket API
+
+### Socket Connection
+
+**URL:** `wss://teamrc.ai/socket/websocket?ticket=<ticket>&vsn=2.0.0`
+
+**Auth:** Ed25519 signed ticket passed as query parameter.
+
+Ticket format: `<timestamp>.<token>.<signature>` where the signed message is `<timestamp>.<token>`. TTL: 30 seconds.
+
+### Channel: knowledge:\<team_id\>
+
+Real-time knowledge sync for CLI daemons.
+
+**Join:** Returns `{ knowledge_hash, knowledge_size, knowledge_cap }`.
+
+**Client → Server: knowledge:push**
+
+```json
+{ "content": "full knowledge file content" }
+```
+
+Reply: `{ "knowledge_hash": "...", "knowledge_size": 45000 }` or `{ "reason": "rate_limited" }`.
+
+Rate limit: 1 push per second per token.
+
+**Server → Client: knowledge:updated**
+
+```json
+{
+  "content": "merged knowledge content",
+  "knowledge_hash": "...",
+  "knowledge_size": 45000
+}
+```
+
+Broadcast when any machine pushes knowledge (via channel or REST). Not echoed back to the source.

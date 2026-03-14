@@ -3,13 +3,13 @@
 ## System Overview
 
 ```
-┌─────────────┐     HTTPS + Ed25519     ┌─────────────────┐     Postgres
-│  CLI (Node)  │ ◄──────────────────────► │  Relay (Phoenix) │ ◄──────────►  DB
-└─────────────┘                          └─────────────────┘
-       │                                        │
-       ▼                                        ▼
-  .teamrc.yaml                            teamrc.ai
-  Platform files                          Web UI (LiveView)
+┌─────────────┐  HTTPS + Ed25519  ┌─────────────────┐     Postgres
+│  CLI (Node)  │ ◄───────────────► │  Relay (Phoenix) │ ◄──────────►  DB
+└─────────────┘  WebSocket (wss)  └─────────────────┘
+       │                                  │
+       ▼                                  ▼
+  .teamrc.yaml                      teamrc.ai
+  Platform files                    Web UI (LiveView)
 ```
 
 **CLI** (`cli/`): TypeScript, Commander.js, @clack/prompts. Generates native platform files from `.teamrc.yaml`.
@@ -48,6 +48,19 @@ Hash-based conflict detection using SHA-256:
 4. Server rejects push with `409 Conflict` if `base_hash` doesn't match
 
 Knowledge files (`.teamrc/knowledge-<team-slug>.md`) use append-only merge. New lines are added, existing lines are preserved, order is determined by the relay.
+
+## Knowledge Sync (Daemon)
+
+The daemon (`teamrc daemon`) provides real-time sync for team knowledge files only, using Phoenix Channels over WebSocket.
+
+- **Transport:** WebSocket primary, Phoenix longpoll fallback, REST last-resort
+- **Channel topic:** `knowledge:<team_id>`
+- **Auth:** Ed25519 signed ticket (30s TTL) passed as query parameter on WebSocket upgrade
+- **Flow:** Local file change → debounce → push via channel → server merges + persists → broadcasts to other connected machines
+- **Anti-echo:** Tracks hash of last written content to avoid pushing back remote updates
+- **Pruning:** Knowledge files are capped at 100KB. First 10KB is permanent preamble. Sections beyond the preamble are FIFO-evicted when the cap is reached (prune to 80KB).
+
+Knowledge sync happens in all merge paths (push, pull, sync, daemon), not just the daemon.
 
 ## Platform Adapters
 

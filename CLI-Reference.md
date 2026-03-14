@@ -169,19 +169,23 @@ teamrc export
 
 ---
 
-### teamrc daemon *(coming soon)*
+### teamrc daemon
 
-Background sync daemon. Will watch file changes and poll relay automatically.
+Start background knowledge sync. Keeps the team knowledge file in sync across machines in real-time via WebSocket.
 
 ```bash
-teamrc daemon --poll-interval 60000
+teamrc daemon --scope project
 ```
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--poll-interval <ms>` | `120000` | Poll interval (minimum 5000ms) |
+| `--scope <scope>` | `project` | `project` or `global` |
+| `--rest-only` | false | Force REST polling mode (no WebSocket) |
+| `--poll-interval <seconds>` | `120` | REST fallback poll interval (minimum 5s) |
 
-*This command is not yet available. Use `teamrc sync` to sync manually.*
+Connects to the relay via WebSocket (Phoenix channels) for real-time knowledge updates. Watches the local knowledge file for changes and pushes updates automatically. Does not sync team config (members, skills) — use `teamrc sync` for that.
+
+Falls back to REST polling if WebSocket is unavailable. Runs until SIGINT/SIGTERM.
 
 ---
 
