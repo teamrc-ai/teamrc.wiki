@@ -21,10 +21,11 @@ teamrc sync
 ## Wiki Pages
 
 - [[Get Started]] - Create a synced team in 2 minutes
-- [[CLI Reference]] - All 23 commands with flags and examples
+- [[CLI Reference]] - All commands with flags and examples
 - [[Configuration]] - `.teamrc.yaml` format, config files, platform detection
-- [[Platforms]] - How teamrc works on each platform (file locations, formats, orchestration)
+- [[Platforms]] - How teamrc works on each AI platform
 - [[Template Catalog]] - 12 team templates, 68 agents, 49 skills
-- [[API Reference]] - REST API endpoints for the relay
+- [[Sharing & Access]] - Public sharing, access roles, clone/fork workflow
 - [[Web UI]] - Pages and features at teamrc.ai
 - [[Architecture]] - System design, auth, sync protocol
+- [[API Reference]] - REST and WebSocket API endpoints
