@@ -36,7 +36,7 @@ teamrc init --team fullstack --platform claude-code,cursor
 
 Generates a keypair if none exists. Creates an invite automatically. Adds `.teamrc/` to `.gitignore`.
 
-If a `.teamrc.yaml` already exists without a team ID (e.g. from `teamrc clone`), `init` adopts it and creates your own team on the relay — no template selection needed. This is the **fork** workflow: `clone` → customize → `init`. When using `--global`, `init` also checks the current directory for a project-level `.teamrc.yaml` to offer as the global team definition.
+If a `.teamrc.yaml` already exists without a team ID (e.g. from `teamrc clone`), `init` adopts it and creates your own team on the relay  --  no template selection needed. This is the **fork** workflow: `clone` → customize → `init`. When using `--global`, `init` also checks the current directory for a project-level `.teamrc.yaml` to offer as the global team definition.
 
 ---
 
@@ -183,7 +183,7 @@ teamrc daemon --scope project
 | `--rest-only` | false | Force REST polling mode (no WebSocket) |
 | `--poll-interval <seconds>` | `120` | REST fallback poll interval (minimum 5s) |
 
-Connects to the relay via WebSocket (Phoenix channels) for real-time knowledge updates. Watches the local knowledge file for changes and pushes updates automatically. Does not sync team config (members, skills) — use `teamrc sync` for that.
+Connects to the relay via WebSocket (Phoenix channels) for real-time knowledge updates. Watches the local knowledge file for changes and pushes updates automatically. Does not sync team config (members, skills)  --  use `teamrc sync` for that.
 
 Falls back to REST polling if WebSocket is unavailable. Runs until SIGINT/SIGTERM.
 

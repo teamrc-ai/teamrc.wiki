@@ -17,14 +17,17 @@ All managed files use the `trc-` prefix so teamrc can track and clean up its own
 | On-demand skills | `.claude/skills/trc-*/SKILL.md` | `~/.claude/skills/trc-*/SKILL.md` |
 | Team section | `CLAUDE.md` (project only) | n/a |
 
-**Agent file format:** Markdown with YAML frontmatter containing `name`, `role`, and optional `trigger` globs.
+**Agent file format:** Markdown with YAML frontmatter containing `name`, `description`, and optional skill references.
 
 ```yaml
 ---
 name: trc-architect
-role: System architect
+description: "Designs system structure and data flow. Use when tasks involve architecture review or system design."
+model: inherit
 ---
 ```
+
+The `description` field is populated from the member's `description` (capability-based routing text). Falls back to a role-based description if not set.
 
 **How it works:**
 - Each team member becomes a subagent file that Claude Code auto-discovers for delegation

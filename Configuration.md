@@ -15,6 +15,7 @@ platforms:
 members:
   - name: backend-dev       # 1-64 chars, no spaces
     role: Backend developer
+    description: "Designs APIs and business logic. Use when tasks involve endpoints, database schemas, or server-side architecture."
     soul: |                 # agent instructions/personality
       You are a backend developer focused on clean APIs...
     skills:
@@ -53,6 +54,7 @@ skills:
 | Skills | 200 |
 | Member name | 64 chars |
 | Member role | 256 chars |
+| Member description | 1,000 chars |
 | Member soul | 10,000 chars |
 | Skill ID | 64 chars |
 | Skill body | 10,000 chars |

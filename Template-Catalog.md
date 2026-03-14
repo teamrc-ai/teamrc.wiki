@@ -45,6 +45,7 @@ Each template also assigns specific skills to agents. For example, the `fullstac
 ```yaml
 name: backend-dev
 role: Backend developer
+description: "Designs APIs, data models, and business logic with focus on correctness, security, and reliability. Use when tasks involve endpoints, database schemas, auth, or server-side architecture."
 category: core-dev
 soul: |
   ## Identity
@@ -55,6 +56,8 @@ soul: |
   - Database optimization
   ...
 ```
+
+The `description` field is used by all 5 AI platforms for subagent dispatch routing. It follows the pattern: `"[What it does]. Use when [trigger]."`
 
 ## Skill Templates
 

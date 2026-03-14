@@ -20,6 +20,7 @@ Create or update a team.
       {
         "name": "backend-dev",
         "role": "Backend developer",
+        "description": "Designs APIs and business logic. Use when tasks involve endpoints or server-side architecture.",
         "soul": "You are...",
         "skills": ["write-tests"]
       }
@@ -47,7 +48,7 @@ Create or update a team.
 - `409`: `{"error": "conflict", "server_hash": "<sha256>"}` (remote changed since your last pull)
 - `400`: `{"error": "<validation message>"}`
 
-**Validation limits:** Team name max 64 bytes. Members max 20 (name 64B, role 256B, soul 10KB). Skills max 50 (body 10KB). Knowledge max 100KB. Platforms must be: `claude-code`, `cursor`, `codex`, `gemini`, `openclaw`, `claude-desktop`.
+**Validation limits:** Team name max 64 bytes. Members max 20 (name 64B, role 256B, description 1KB, soul 10KB). Skills max 50 (body 10KB). Knowledge max 100KB. Platforms must be: `claude-code`, `cursor`, `codex`, `gemini`, `openclaw`, `claude-desktop`.
 
 ---
 

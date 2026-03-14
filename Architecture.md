@@ -94,13 +94,13 @@ Teams contain members and skills. Members reference skills by ID.
 
 Cloning copies a team locally without joining the relay. Forking turns a clone into your own team:
 
-1. `teamrc clone trc_cl_...` — fetches the team definition, writes `.teamrc.yaml` with `cloneToken` but no `teamId`
+1. `teamrc clone trc_cl_...`  --  fetches the team definition, writes `.teamrc.yaml` with `cloneToken` but no `teamId`
 2. Cloned teams support read-only `pull` (fetches updates from original) but block `sync`, `push`, and other write operations
 3. `teamrc init` in the same directory detects the existing `.teamrc.yaml` without `teamId`, adopts it
 4. Strips `cloneToken`, sanitizes content (frontmatter injection, field length caps, source-body skill filtering)
 5. Creates a new independent team on the relay (`POST /api/teams`) with a fresh `teamId`
 6. Proceeds with normal init flow: knowledge file, ownership claim, invite generation
-7. All future `pull`/`push`/`sync` operate on the new team — no connection to the original
+7. All future `pull`/`push`/`sync` operate on the new team  --  no connection to the original
 
 ## Multi-Team Support
 
