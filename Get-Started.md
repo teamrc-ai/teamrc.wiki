@@ -62,7 +62,7 @@ npx @teamrc/cli clone trc_cl_...   # copy their config locally
 npx @teamrc/cli init                # creates your own team on the relay
 ```
 
-`init` detects the cloned `.teamrc.yaml`, adopts it, and creates a new independent team. You get full ownership  --  the original team is not affected.
+`init` detects the cloned `.teamrc.yaml`, adopts it, and creates a new independent team. You get full ownership. The original team is not affected.
 
 ## What just happened
 

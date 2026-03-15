@@ -141,7 +141,7 @@ Claim team ownership with the secret from `teamrc init`.
 
 Disconnect a token from the relay. Removes team associations.
 
-**Query params:** `team_id` (optional) -- scope disconnection to a single team.
+**Query params:** `team_id` (optional) - scope disconnection to a single team.
 
 **Response:** `200`: `{"status": "disconnected", "teams_removed": 3}`
 
